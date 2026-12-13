@@ -26,7 +26,7 @@ AI 日报 -> pushplus(个人微信) 每日推送管线（单文件，可独立�
 
 注意：网络请求在受限环境下需放行外网（本机直跑即可）。
 """
-import json, sys, os, re, html, time, threading, urllib.parse, urllib.request, urllib.error
+import json, sys, os, re, html, time, threading, gzip, urllib.parse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
@@ -89,8 +89,8 @@ except ImportError as e:
     print(f"  [WARN] 市场数据模块导入失败：{e}")
     MARKET_DATA_AVAILABLE = False
 
-BASE = "https://aihot.virxact.com/api/v1"
-UA = "aihot-skill/1.2.1 (+https://aihot.virxact.com/aihot-skill/)"
+BASE = "https://aihot.news/api/v1"
+UA = "aihot-api/2.0.0 aihot-actor/6f1c8b2e-4a7d-4c93-9b15-2d8e7a3c5f04"
 # 中国标准时间 = UTC+8（无夏令时），无需 tzdata 依赖
 CST_OFFSET = timedelta(hours=8)
 HERE = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
@@ -108,9 +108,17 @@ for _stream_name in ("stdout", "stderr"):
 
 # ----------------------------- 网络 -----------------------------
 def http_get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    # 数据源只回压缩内容（不带 Accept-Encoding 会 406）；urllib 不会自动解压。
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+    })
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8"))
+        body = r.read()
+        if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+            body = gzip.decompress(body)
+        return json.loads(body.decode("utf-8"))
 
 def http_get_or_none(url):
     try:
@@ -1604,7 +1612,7 @@ function safeUrl(u){try{const p=new URL(u,location.href).protocol;return (p==='h
       main+='<div class="foot"><span class="src">'+esc(it.source)+'</span><span class="linkgroup">'+(tp&&tp!=='#'?'<a class="orig" href="'+esc(tp)+'" target="_blank" rel="noopener noreferrer">翻译全文 ↗</a>':'')+'<a class="orig" href="'+esc(orig)+'" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></span></div></article>';});
     main+='</div></section>';});
   document.getElementById('main').innerHTML=main;
-  const sn=(meta.source&&meta.source.name)||'AI HOT', su=(meta.source&&meta.source.url)||meta.dailyUrl||'https://aihot.virxact.com';
+  const sn=(meta.source&&meta.source.name)||'AI HOT', su=(meta.source&&meta.source.url)||meta.dailyUrl||'https://aihot.news';
   document.getElementById('footerMeta').innerHTML='本期共 <b style="color:var(--accent2)">'+meta.total+'</b> 条 · 数据来源：AI HOT、VentureBeat AI、Hugging Face Blog、arXiv cs.AI、TechCrunch AI · 日报主页：<a href="'+esc(safeUrl(meta.dailyUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(meta.dailyUrl)+'</a>';
 })();
 </script>
