@@ -5,6 +5,17 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [4.3.3] - 2026-12-14
+
+### 修复 🐛
+- AI 日报数据源迁移导致拉取失败：AIHOT 自 2026-10-31 起旧域名 `aihot.virxact.com` 仅保留 301 跳转，旧 UA `aihot-skill/1.2.1` 被站点安全策略拦截返回 HTTP 567。`ai_daily_push.py` 改为新域名 `aihot.news`、UA `aihot-api/2.0.0 aihot-actor/<uuid>`，请求补 `Accept-Encoding: gzip` 并手动解压（该接口只发压缩内容，不带该头返回 406）。故障自 2026-11-30 起，连续 13 天 ai-daily job 失败并连带 publish/deploy 跳过，线上页面停止更新。
+
+### 变更 ⚙️
+- LLM 网关迁移：旧网关对所有模型返回 504 / 读超时（换模型名无效），`OPENAI_BASE_URL` 切至新端点；四个模型 Secret 统一为 `deepseek-v4.1-flash`。
+
+### 验证 ✅
+- 运行 49188016534：ai-daily / finance-daily / publish / deploy 四个 job 全 success；AI 翻译 16/16、财经翻译 16/16、指标提取与分析/策略均正常生成；两路企业微信 errcode 0；线上首页与财经页均已含当日日期。
+
 ## [4.3.2] - 2026-09-21
 
 ### 修复 🐛
