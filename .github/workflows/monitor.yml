@@ -1,14 +1,12 @@
 name: Monitor Push Status
 
-# 监测主推送任务是否按时运行
-# 每天 08:15 北京时间（UTC 00:15）运行，检查 07:00 任务是否已开始
-# 如果主任务延迟超过 15 分钟，发送告警
+# 监测主推送任务是否按时运行（手动触发）。
+# 原为每天 08:15 北京时间自检，但 GitHub 定时调度自身延迟可达 10 小时以上，
+# 自检晚于被检对象，既测不出准点性又每天固定误报，故移除 cron。
+# 需要的准点性由外部定时触发 workflow_dispatch 保证。
 
 on:
-  schedule:
-    # 每天 08:15 北京时间（UTC 00:15）
-    - cron: '15 0 * * *'
-  workflow_dispatch:  # 支持手动触发
+  workflow_dispatch:  # 仅手动触发
 
 permissions:
   actions: read
