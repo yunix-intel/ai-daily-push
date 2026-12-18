@@ -91,7 +91,7 @@
                 <div class="metric-label">总推送次数</div>
             </div>
             <div class="metric">
-                <div class="metric-value">247.2分</div>
+                <div class="metric-value">243.6分</div>
                 <div class="metric-label">平均延迟</div>
             </div>
             <div class="metric">
@@ -121,6 +121,13 @@
             </thead>
             <tbody>
                 
+                <tr>
+                    <td>2026-12-18</td>
+                    <td>10:00:16</td>
+                    <td>07:00:00</td>
+                    <td class="delay-high">180.3 分钟</td>
+                </tr>
+            
                 <tr>
                     <td>2026-12-17</td>
                     <td>11:06:06</td>
@@ -324,23 +331,16 @@
                     <td class="delay-high">215.4 分钟</td>
                 </tr>
             
-                <tr>
-                    <td>2026-11-10</td>
-                    <td>12:32:00</td>
-                    <td>07:00:00</td>
-                    <td class="delay-high">332.0 分钟</td>
-                </tr>
-            
             </tbody>
         </table>
 
         <p style="margin-top: 30px; color: #666; font-size: 14px;">
-            最后更新: 2026-12-17 11:06:20 (北京时间)
+            最后更新: 2026-12-18 10:00:35 (北京时间)
         </p>
     </div>
 
     <script>
-        const chartData = [{"date": "2026-11-10", "delay": 332.0}, {"date": "2026-11-11", "delay": 215.4}, {"date": "2026-11-11", "delay": 431.7}, {"date": "2026-11-11", "delay": 443.1}, {"date": "2026-11-11", "delay": 450.0}, {"date": "2026-11-12", "delay": 283.3}, {"date": "2026-11-13", "delay": 257.3}, {"date": "2026-11-14", "delay": 236.6}, {"date": "2026-11-15", "delay": 207.5}, {"date": "2026-11-16", "delay": 216.8}, {"date": "2026-11-17", "delay": 359.1}, {"date": "2026-11-18", "delay": 304.5}, {"date": "2026-11-19", "delay": 300.4}, {"date": "2026-11-20", "delay": 294.2}, {"date": "2026-11-21", "delay": 289.4}, {"date": "2026-11-22", "delay": 232.6}, {"date": "2026-11-23", "delay": 274.9}, {"date": "2026-11-24", "delay": 469.1}, {"date": "2026-11-25", "delay": 376.7}, {"date": "2026-11-26", "delay": 344.8}, {"date": "2026-11-27", "delay": 350.8}, {"date": "2026-11-28", "delay": 336.5}, {"date": "2026-12-13", "delay": 263.3}, {"date": "2026-12-13", "delay": 666.4}, {"date": "2026-12-14", "delay": 111.0}, {"date": "2026-12-14", "delay": 117.7}, {"date": "2026-12-14", "delay": 695.6}, {"date": "2026-12-16", "delay": 245.0}, {"date": "2026-12-16", "delay": 670.3}, {"date": "2026-12-17", "delay": 246.1}];
+        const chartData = [{"date": "2026-11-11", "delay": 215.4}, {"date": "2026-11-11", "delay": 431.7}, {"date": "2026-11-11", "delay": 443.1}, {"date": "2026-11-11", "delay": 450.0}, {"date": "2026-11-12", "delay": 283.3}, {"date": "2026-11-13", "delay": 257.3}, {"date": "2026-11-14", "delay": 236.6}, {"date": "2026-11-15", "delay": 207.5}, {"date": "2026-11-16", "delay": 216.8}, {"date": "2026-11-17", "delay": 359.1}, {"date": "2026-11-18", "delay": 304.5}, {"date": "2026-11-19", "delay": 300.4}, {"date": "2026-11-20", "delay": 294.2}, {"date": "2026-11-21", "delay": 289.4}, {"date": "2026-11-22", "delay": 232.6}, {"date": "2026-11-23", "delay": 274.9}, {"date": "2026-11-24", "delay": 469.1}, {"date": "2026-11-25", "delay": 376.7}, {"date": "2026-11-26", "delay": 344.8}, {"date": "2026-11-27", "delay": 350.8}, {"date": "2026-11-28", "delay": 336.5}, {"date": "2026-12-13", "delay": 263.3}, {"date": "2026-12-13", "delay": 666.4}, {"date": "2026-12-14", "delay": 111.0}, {"date": "2026-12-14", "delay": 117.7}, {"date": "2026-12-14", "delay": 695.6}, {"date": "2026-12-16", "delay": 245.0}, {"date": "2026-12-16", "delay": 670.3}, {"date": "2026-12-17", "delay": 246.1}, {"date": "2026-12-18", "delay": 180.3}];
 
         const ctx = document.getElementById('delayChart').getContext('2d');
         new Chart(ctx, {
