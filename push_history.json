@@ -2,23 +2,6 @@
   {
     "schema_version": 2,
     "task": "AI + Finance Daily Push",
-    "scheduled_at": "2026-09-21T23:00:00+00:00",
-    "event_created_at": null,
-    "runner_started_at": "2026-09-22T01:28:32+00:00",
-    "delivery_completed_at": "2026-09-22T01:37:19.508286+00:00",
-    "pipeline_completed_at": null,
-    "timestamp": "2026-09-22T01:37:19.508286+00:00",
-    "expected_time": "2026-09-21T23:00:00+00:00",
-    "delay_seconds": 9439.508286,
-    "delay_minutes": 157.3,
-    "date": "2026-09-22",
-    "actual_time": "01:37:19",
-    "actual_time_bj": "2026-09-22 09:37:19 (北京时间)",
-    "expected_time_bj": "2026-09-22 07:00:00 (北京时间)"
-  },
-  {
-    "schema_version": 2,
-    "task": "AI + Finance Daily Push",
     "scheduled_at": "2026-09-22T23:00:00+00:00",
     "event_created_at": null,
     "runner_started_at": "2026-09-23T01:18:07+00:00",
@@ -1528,5 +1511,22 @@
     "actual_time": "03:35:02",
     "actual_time_bj": "2027-01-01 11:35:02 (北京时间)",
     "expected_time_bj": "2027-01-01 07:00:00 (北京时间)"
+  },
+  {
+    "schema_version": 2,
+    "task": "AI + Finance Daily Push",
+    "scheduled_at": "2027-01-01T23:00:00+00:00",
+    "event_created_at": null,
+    "runner_started_at": "2027-01-02T03:08:37+00:00",
+    "delivery_completed_at": "2027-01-02T03:09:27.510211+00:00",
+    "pipeline_completed_at": null,
+    "timestamp": "2027-01-02T03:09:27.510211+00:00",
+    "expected_time": "2027-01-01T23:00:00+00:00",
+    "delay_seconds": 14967.510211,
+    "delay_minutes": 249.5,
+    "date": "2027-01-02",
+    "actual_time": "03:09:27",
+    "actual_time_bj": "2027-01-02 11:09:27 (北京时间)",
+    "expected_time_bj": "2027-01-02 07:00:00 (北京时间)"
   }
 ]
